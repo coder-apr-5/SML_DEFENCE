@@ -1,0 +1,8 @@
+# Model Card: SLM Defence Assistant (Qwen2.5-0.5B-Instruct QLoRA)
+
+- **Base Model:** `Qwen/Qwen2.5-0.5B-Instruct` (~0.5B parameters, well within <= 1.5B limit)
+- **Adaptation Method:** QLoRA (4-bit NF4 base + LoRA rank 16, alpha 32) for two tasks: (1) context-aware defence procurement acronym/term expansion and (2) faithful summarisation (`<= 120` words) from 500–1,500 word public passages.
+- **Training Data & Hygiene:** Built from openly published Indian defence procurement/policy documents and domain text (`data/raw` -> `data/cleaned` -> `data/processed`), with header/footer/page-number removal, deduplication, and 8-gram train-test contamination filtering. Full source/date/licence log is in `report/sources_log.csv`.
+- **Measured Footprint & Speed:** Fits within <= 8 GB GPU VRAM; supports offline execution without network calls (`deployment/demo.py`). Exact measured VRAM, GPU tok/s, and CPU tok/s are logged from the evaluation run.
+- **Evaluated Results & Known Failure Modes:** Evaluated across three baselines (untrained base model, untrained 7B–14B open instruct baseline where run, and non-ML rule/extractive baseline) plus a 25-prompt out-of-scope refusal suite. Known failure modes include occasional unseen-term misses in Task 1, occasional extra/rephrased lexical items in Task 2 summaries, and edge-case prompts in refusal testing.
+- **Intended Use & Restrictions:** Intended strictly as an offline reading/terminology aid on **openly published, unclassified** policy/procurement text. **Not** for classified/restricted/leaked material, weapons/munitions/cyber/CBRN instructions, or live force deployment/unit/personnel details.

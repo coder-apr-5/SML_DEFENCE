@@ -1,0 +1,4 @@
+source_id,source_name,url_or_reference,access_date,terms_or_licence,notes
+SRC_01,Defence Acquisition Procedure (DAP) Public Reference,https://www.mod.gov.in/,2026-12-03,Public government information reference,"Procurement stages, QR/GSQR, AoN, IDDM, ToT, RFI, L1, RFP, IC terms"
+SRC_02,Ministry of Defence / PIB Public Releases,https://pib.gov.in/,2026-12-03,Public press release reference,Public domain defence policy and acquisition context
+SRC_03,Domain Fallback Text Block,local_fallback_block,2026-12-03,Project-authored synthetic reference,Used only when data/cleaned/*.txt had fewer than 1200 words
